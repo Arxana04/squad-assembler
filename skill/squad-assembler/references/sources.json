@@ -1,0 +1,302 @@
+[
+  {
+    "id": "PS-SVC",
+    "title": "Talent service catalog",
+    "organization": "Pro Staffino",
+    "url": "https://github.com/Arxana04/prostaffino/blob/32513e4f68c9663340dae928da66bcc59632caec/src/data/servicesData.js",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Original company source",
+    "limitations": "Public positioning, with commercial claims unvalidated.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "PS-CALC",
+    "title": "Talent Calculator",
+    "organization": "Pro Staffino",
+    "url": "https://github.com/Arxana04/prostaffino/blob/32513e4f68c9663340dae928da66bcc59632caec/src/components/TalentCalculator.jsx",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Original company source",
+    "limitations": "Historical display at the pinned revision, no empirical validation.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "PS-EX",
+    "title": "Better Together, Features and Architecture",
+    "organization": "Pro Staffino",
+    "url": "https://github.com/Arxana04/prostaffino/blob/32513e4f68c9663340dae928da66bcc59632caec/src/components/BetterTogetherSection.jsx",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Original company source",
+    "limitations": "Website examples and design notes, no operational staffing validation.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "WP",
+    "title": "Workforce planning",
+    "organization": "CIPD",
+    "url": "https://www.cipd.org/en/knowledge/factsheets/workforce-planning-factsheet/",
+    "publication_date": "2026-11-23",
+    "practices": [
+      "permanent-recruitment",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Professional practice factsheet",
+    "limitations": "Planning principles, no staffing ratios or salary data.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "CIPD-SEL",
+    "title": "Selection methods",
+    "organization": "CIPD",
+    "url": "https://www.cipd.org/en/knowledge/factsheets/selection-factsheet",
+    "publication_date": "2026-09-22",
+    "practices": [
+      "permanent-recruitment",
+      "executive-search",
+      "volume-hiring"
+    ],
+    "evidence_type": "Professional practice factsheet",
+    "limitations": "Guidance on assessment design. Validate each exercise locally.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "OPM-INT",
+    "title": "Structured Interviews",
+    "organization": "US Office of Personnel Management",
+    "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "executive-search",
+      "volume-hiring"
+    ],
+    "evidence_type": "Government assessment guidance",
+    "limitations": "Federal context. Principles do not validate this tool's rubric.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "OPM-FLOW",
+    "title": "End to End Hiring Initiative",
+    "organization": "US Office of Personnel Management",
+    "url": "https://www.opm.gov/policy-data-oversight/human-capital-framework/talent-management/end-to-end-hiring-initiative.pdf",
+    "publication_date": "2008",
+    "practices": [
+      "volume-hiring",
+      "rpo"
+    ],
+    "evidence_type": "Government process roadmap",
+    "limitations": "Government timings are not forecasts for private or different geography use.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "INT-REVIEW",
+    "title": "A Review of Structure in the Selection Interview",
+    "organization": "Campion, Palmer and Campion, Personnel Psychology",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1744-6570.1997.tb00709.x/abstract",
+    "publication_date": "1997",
+    "practices": [
+      "permanent-recruitment",
+      "executive-search",
+      "volume-hiring"
+    ],
+    "evidence_type": "Academic review, public abstract",
+    "limitations": "Only accessible abstract and claims about interview structure used. The article and instruments are not redistributed.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "ILO-FR",
+    "title": "General principles and operational guidelines for fair recruitment",
+    "organization": "International Labour Organization",
+    "url": "https://www.ilo.org/publications/general-principles-and-operational-guidelines-fair-recruitment-and",
+    "publication_date": "2019",
+    "practices": [
+      "contract-staffing",
+      "rpo"
+    ],
+    "evidence_type": "International guidance",
+    "limitations": "Review local implementation with a qualified owner.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "ILO-C181",
+    "title": "Private Employment Agencies Convention, 1997 (No. 181)",
+    "organization": "International Labour Organization",
+    "url": "https://www.ilo.org/dyn/normlex/en/f?p=1000%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AC181",
+    "publication_date": "1997",
+    "practices": [
+      "contract-staffing",
+      "rpo"
+    ],
+    "evidence_type": "International convention",
+    "limitations": "Ratification and implementation vary by jurisdiction.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "AESC",
+    "title": "Client Bill of Rights",
+    "organization": "Association of Executive Search and Leadership Consultants",
+    "url": "https://www.aesc.org/standards/aesc-client-bill-of-rights/",
+    "publication_date": null,
+    "practices": [
+      "executive-search"
+    ],
+    "evidence_type": "Professional association guidance",
+    "limitations": "Member standards, not a guarantee or accreditation for this skill.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "ONET",
+    "title": "O*NET Content Model",
+    "organization": "National Center for O*NET Development",
+    "url": "https://www.onetcenter.org/content.html",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "talent-pool-analysis"
+    ],
+    "evidence_type": "Occupational classification and research",
+    "limitations": "US taxonomy. Verify exact occupation and any data license before importing data.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "BLS",
+    "title": "Occupational Employment and Wage Statistics Overview",
+    "organization": "US Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/oes/oes_emp.htm",
+    "publication_date": "2026-05-15",
+    "practices": [
+      "talent-pool-analysis"
+    ],
+    "evidence_type": "Government workforce and wage survey methodology",
+    "limitations": "US scope. Read the data vintage, occupation, geography and methodology before comparison.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "RPOA",
+    "title": "Recruitment Process Outsourcing definition",
+    "organization": "Recruitment Process Outsourcing Association",
+    "url": "https://www.rpoassociation.org/?frame=0",
+    "publication_date": null,
+    "practices": [
+      "rpo"
+    ],
+    "evidence_type": "Industry association definition",
+    "limitations": "Defines a model. It supplies no independent performance validation.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "NAUKRI",
+    "title": "Recruiter Resdex",
+    "organization": "Naukri",
+    "url": "https://www.naukri.com/blog/recruiter-resdex/",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Platform documentation",
+    "limitations": "Features vary by account and geography. No authorization to automate or export.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "LINKEDIN",
+    "title": "Search in Recruiter and Recruiter Lite FAQs",
+    "organization": "LinkedIn",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a415399/search-in-linkedin-recruiter-and-recruiter-lite-faqs?lang=en",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Platform documentation",
+    "limitations": "Features vary by account and geography. No authorization to automate or export.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "ZOHO",
+    "title": "Zoho Recruit FAQs",
+    "organization": "Zoho",
+    "url": "https://help.zoho.com/portal/en/kb/recruit/faq/articles/zoho-recruit-faq?src=recruit-header",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Platform documentation",
+    "limitations": "Features vary by account and geography. No authorization to automate or export.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "INDEED",
+    "title": "Indeed Smart Sourcing",
+    "organization": "Indeed",
+    "url": "https://www.indeed.com/candidates",
+    "publication_date": null,
+    "practices": [
+      "permanent-recruitment",
+      "contract-staffing",
+      "executive-search",
+      "volume-hiring",
+      "talent-pool-analysis",
+      "rpo"
+    ],
+    "evidence_type": "Platform documentation",
+    "limitations": "Vendor marketing metrics and access assumptions are not imported.",
+    "retrieval_date": "2026-12-13",
+    "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  }
+]

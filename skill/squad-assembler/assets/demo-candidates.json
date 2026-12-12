@@ -1,0 +1,29 @@
+[
+  {
+    "candidate_id": "sample-hybrid",
+    "availability_date": "2027-01-20",
+    "employment_types": ["permanent", "contract"],
+    "compensation": {"currency": "USD", "amount": 86000, "basis": "annual"},
+    "claims": [
+      {"category": "responsibility", "text": "Owned incident escalation for a support team.", "locator": "work history 1"},
+      {"category": "skill", "text": "Created runbooks and wrote SQL dashboards.", "locator": "skills"}
+    ]
+  },
+  {
+    "candidate_id": "sample-contractor",
+    "availability_date": "2027-02-03",
+    "employment_types": ["contract"],
+    "compensation": {"currency": "USD", "amount": 110, "basis": "hourly"},
+    "claims": [
+      {"category": "skill", "text": "SQL and dashboard monitoring.", "locator": "skills"},
+      {"category": "achievement", "text": "Built automated reporting across three internal teams.", "locator": "work history 1"}
+    ]
+  },
+  {
+    "candidate_id": "sample-transferable",
+    "claims": [
+      {"category": "responsibility", "text": "Worked with a team responsible for incident escalation.", "locator": "work history 1"},
+      {"category": "skill", "text": "Maintained playbooks for escalation.", "locator": "skills"}
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "funnel",
+  "type": "object",
+  "properties": {
+    "target_starts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "weeks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 104
+    },
+    "sourced_per_week": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "stages": {
+      "type": "object",
+      "properties": {
+        "screen": {
+          "$ref": "#/$defs/stage"
+        },
+        "interview": {
+          "$ref": "#/$defs/stage"
+        },
+        "offer": {
+          "$ref": "#/$defs/stage"
+        },
+        "onboard": {
+          "$ref": "#/$defs/stage"
+        }
+      },
+      "required": [
+        "screen",
+        "interview",
+        "offer",
+        "onboard"
+      ],
+      "additionalProperties": false
+    },
+    "weekly_post_start_attrition": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "target_starts",
+    "weeks",
+    "sourced_per_week",
+    "stages"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "properties": {
+        "conversion": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1
+        },
+        "people": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "units_per_person": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "conversion",
+        "people",
+        "units_per_person"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

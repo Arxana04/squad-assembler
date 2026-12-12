@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "allocation",
+  "type": "object",
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "enum": [
+        "lean",
+        "balanced",
+        "growth"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "optimal",
+        "search_limit"
+      ]
+    },
+    "objective": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000000000000
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "known_cost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "role_id",
+          "candidate_id",
+          "known_cost"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "unfilled": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      }
+    },
+    "uncovered_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "known_cost": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1000000000000000000000
+    },
+    "budget": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "search_nodes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000000
+    }
+  },
+  "required": [
+    "scenario",
+    "status",
+    "objective",
+    "assignments",
+    "unfilled",
+    "uncovered_capabilities",
+    "known_cost",
+    "budget",
+    "search_nodes"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,556 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "brief",
+  "type": "object",
+  "properties": {
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "industry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "company_stage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "existing_workforce": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "minItems": 0,
+      "maxItems": 60
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 1,
+      "maxItems": 30
+    },
+    "deadline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "work_arrangement": {
+      "type": "string",
+      "enum": [
+        "onsite",
+        "hybrid",
+        "remote",
+        "undecided"
+      ]
+    },
+    "employment_preference": {
+      "type": "string",
+      "enum": [
+        "permanent",
+        "contract",
+        "undecided"
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 40
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3,
+          "pattern": "^[A-Z]{3}$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "market_study_only": {
+      "type": "boolean"
+    },
+    "recurring_demand": {
+      "type": "boolean"
+    },
+    "embedded_process_ownership": {
+      "type": "boolean"
+    },
+    "immediate_website_sprint": {
+      "type": "boolean"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 40
+    },
+    "capability_targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "selection_approval": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "reviewer",
+        "date"
+      ],
+      "additionalProperties": false
+    },
+    "volume_threshold": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 1000
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "capacity": {
+      "$ref": "#/$defs/capacity"
+    }
+  },
+  "required": [
+    "objective"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "role": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "responsibilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "headcount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "lean_headcount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "growth_headcount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "seniority": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "employment_type": {
+          "type": "string",
+          "enum": [
+            "permanent",
+            "contract",
+            "undecided"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "uniqueItems": true
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/criterion"
+          },
+          "minItems": 0,
+          "maxItems": 40
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 0,
+          "maxItems": 15,
+          "uniqueItems": true
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "work_arrangement": {
+          "type": "string",
+          "enum": [
+            "onsite",
+            "hybrid",
+            "remote",
+            "undecided"
+          ]
+        },
+        "target_start": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "experience_filter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "signals": {
+          "type": "object",
+          "properties": {
+            "executive_mandate": {
+              "type": "boolean"
+            },
+            "repeatable": {
+              "type": "boolean"
+            },
+            "market_uncertain": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "planned_cost": {
+          "$ref": "#/$defs/cost"
+        },
+        "budget_units": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 100000.0
+          }
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "outcome",
+        "responsibilities",
+        "headcount",
+        "seniority",
+        "employment_type",
+        "priority",
+        "criteria"
+      ],
+      "additionalProperties": false
+    },
+    "criterion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "skill",
+            "experience",
+            "responsibility",
+            "education",
+            "certification",
+            "project",
+            "achievement"
+          ]
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "mandatory",
+            "preferred"
+          ]
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "transferable_terms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "context_terms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "evidence_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "level",
+        "terms"
+      ],
+      "additionalProperties": false
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3,
+          "pattern": "^[A-Z]{3}$"
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "hourly",
+            "daily",
+            "monthly",
+            "annual",
+            "fixed"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "capacity": {
+      "type": "object",
+      "properties": {
+        "target_starts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "weeks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104
+        },
+        "sourced_per_week": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "stages": {
+          "type": "object",
+          "properties": {
+            "screen": {
+              "$ref": "#/$defs/stage"
+            },
+            "interview": {
+              "$ref": "#/$defs/stage"
+            },
+            "offer": {
+              "$ref": "#/$defs/stage"
+            },
+            "onboard": {
+              "$ref": "#/$defs/stage"
+            }
+          },
+          "required": [
+            "screen",
+            "interview",
+            "offer",
+            "onboard"
+          ],
+          "additionalProperties": false
+        },
+        "weekly_post_start_attrition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "target_starts",
+        "weeks",
+        "sourced_per_week",
+        "stages"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "conversion": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1
+        },
+        "people": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "units_per_person": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "conversion",
+        "people",
+        "units_per_person"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

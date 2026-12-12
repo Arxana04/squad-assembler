@@ -1,0 +1,58 @@
+{
+  "objective": "Synthetic case. Improve SaaS customer onboarding and make incident response measurable.",
+  "industry": "B2B SaaS",
+  "company_stage": "Early growth",
+  "existing_workforce": ["Founder owns escalations during the transition", "Finance retains payment approval"],
+  "outcomes": ["Create a support escalation workflow", "Automate customer onboarding reporting"],
+  "deadline": "2027-03-01",
+  "location": "Remote with working-hours overlap",
+  "work_arrangement": "remote",
+  "employment_preference": "undecided",
+  "constraints": ["Use existing infrastructure", "Separate payment approval from delivery"],
+  "budget": {"amount": 125000, "currency": "USD", "scope": "First-year base pay plus scoped contractor hours"},
+  "assumptions": ["Synthetic approval and rates for demonstration only", "Growth triggers if onboarding demand exceeds base capacity"],
+  "capability_targets": ["support", "reporting", "handoff"],
+  "selection_approval": {"reviewer": "Synthetic hiring manager", "date": "2026-12-13"},
+  "roles": [
+    {
+      "id": "support-lead",
+      "title": "Customer Support Lead",
+      "outcome": "Own escalations and weekly service quality",
+      "responsibilities": ["Maintain response metrics", "Lead incident escalation"],
+      "seniority": "Lead with operating ownership",
+      "headcount": 1,
+      "priority": 8,
+      "target_start": "2027-02-01",
+      "employment_type": "permanent",
+      "alternatives": ["Customer Experience Lead", "Support Operations Lead"],
+      "planned_cost": {"amount": 83000, "currency": "USD", "basis": "annual"},
+      "budget_units": {"annual": 1},
+      "criteria": [
+        {"id": "escalation", "label": "Own escalation workflows", "level": "mandatory", "category": "responsibility", "terms": ["incident escalation", "case escalation"], "context_terms": ["owned", "led"], "capability": "support", "evidence_prompt": "Which escalation decisions did you own, and how did you measure performance?"},
+        {"id": "handoff", "label": "Document handoffs", "level": "preferred", "category": "skill", "terms": ["runbooks"], "transferable_terms": ["playbooks"], "weight": 3, "capability": "handoff"}
+      ]
+    },
+    {
+      "id": "analyst",
+      "title": "Onboarding Analytics Contractor",
+      "outcome": "Automate weekly onboarding reporting",
+      "responsibilities": ["Build reporting queries and hand over the dashboard"],
+      "seniority": "Independent specialist",
+      "headcount": 1,
+      "lean_headcount": 0,
+      "growth_headcount": 2,
+      "priority": 6,
+      "target_start": "2027-02-10",
+      "employment_type": "contract",
+      "duration": "12 weeks",
+      "alternatives": ["Analytics Consultant", "Implementation Analyst"],
+      "depends_on": ["support-lead"],
+      "planned_cost": {"amount": 100, "currency": "USD", "basis": "hourly"},
+      "budget_units": {"hourly": 350, "fixed": 1},
+      "criteria": [
+        {"id": "sql", "label": "SQL", "level": "mandatory", "category": "skill", "terms": ["SQL", "PostgreSQL"], "capability": "reporting"},
+        {"id": "automation", "label": "Automated reporting", "level": "preferred", "category": "achievement", "terms": ["automated reporting"], "context_terms": ["built", "delivered"], "weight": 2}
+      ]
+    }
+  ]
+}

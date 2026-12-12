@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "candidate-export",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/candidate"
+  },
+  "minItems": 0,
+  "maxItems": 10000,
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "email": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "resume_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600000
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "location_preference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "availability_date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "employment_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "permanent",
+              "contract"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "compensation": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "hourly",
+                "daily",
+                "monthly",
+                "annual",
+                "fixed"
+              ]
+            }
+          },
+          "required": [
+            "amount",
+            "currency",
+            "basis"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "skill",
+            "experience",
+            "responsibility",
+            "education",
+            "certification",
+            "project",
+            "achievement"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

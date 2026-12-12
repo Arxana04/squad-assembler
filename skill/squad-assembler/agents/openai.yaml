@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pro Staffino Squad Assembler"
+  short_description: "Plan hiring and match authorized resumes"
+  brand_color: "#0033FF"
+  default_prompt: "Use $squad-assembler to turn this brief into a hiring plan and assess any authorized resumes against approved roles."

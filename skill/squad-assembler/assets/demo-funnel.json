@@ -1,0 +1,12 @@
+{
+  "target_starts": 30,
+  "weeks": 8,
+  "sourced_per_week": 25,
+  "weekly_post_start_attrition": 0.02,
+  "stages": {
+    "screen": {"conversion": 0.5, "people": 2, "units_per_person": 15},
+    "interview": {"conversion": 0.5, "people": 2, "units_per_person": 6},
+    "offer": {"conversion": 0.75, "people": 1, "units_per_person": 10},
+    "onboard": {"conversion": 0.9, "people": 1, "units_per_person": 10}
+  }
+}
