@@ -1,0 +1,457 @@
+{
+  "brief": {
+    "objective": "Synthetic case. Improve SaaS customer onboarding and make incident response measurable.",
+    "industry": "B2B SaaS",
+    "company_stage": "Early growth",
+    "existing_workforce": [
+      "Founder owns escalations during the transition",
+      "Finance retains payment approval"
+    ],
+    "outcomes": [
+      "Create a support escalation workflow",
+      "Automate customer onboarding reporting"
+    ],
+    "deadline": "2027-03-01",
+    "location": "Remote with working-hours overlap",
+    "work_arrangement": "remote",
+    "employment_preference": "undecided",
+    "constraints": [
+      "Use existing infrastructure",
+      "Separate payment approval from delivery"
+    ],
+    "budget": {
+      "amount": 170000,
+      "currency": "USD",
+      "scope": "Twelve-month workforce cash costs including setup"
+    },
+    "assumptions": [
+      "Synthetic approval and rates for demonstration only",
+      "Growth triggers if onboarding demand exceeds base capacity"
+    ],
+    "capability_targets": [
+      "support",
+      "reporting",
+      "handoff"
+    ],
+    "roles": [
+      {
+        "id": "support-lead",
+        "title": "Customer Support Lead",
+        "outcome": "Own escalations and weekly service quality",
+        "responsibilities": [
+          "Maintain response metrics",
+          "Lead incident escalation"
+        ],
+        "seniority": "Lead with operating ownership",
+        "headcount": 1,
+        "priority": 8,
+        "target_start": "2027-02-01",
+        "employment_type": "permanent",
+        "alternatives": [
+          "Customer Experience Lead",
+          "Support Operations Lead"
+        ],
+        "planned_cost": {
+          "amount": 83000,
+          "currency": "USD",
+          "basis": "annual"
+        },
+        "budget_units": {
+          "annual": 1
+        },
+        "criteria": [
+          {
+            "id": "escalation",
+            "label": "Own escalation workflows",
+            "level": "mandatory",
+            "category": "responsibility",
+            "terms": [
+              "incident escalation",
+              "case escalation"
+            ],
+            "context_terms": [
+              "owned",
+              "led"
+            ],
+            "capability": "support",
+            "evidence_prompt": "Which escalation decisions did you own, and how did you measure performance?"
+          },
+          {
+            "id": "handoff",
+            "label": "Document handoffs",
+            "level": "preferred",
+            "category": "skill",
+            "terms": [
+              "runbooks"
+            ],
+            "transferable_terms": [
+              "playbooks"
+            ],
+            "weight": 3,
+            "capability": "handoff"
+          }
+        ]
+      },
+      {
+        "id": "analyst",
+        "title": "Onboarding Analytics Contractor",
+        "outcome": "Automate weekly onboarding reporting",
+        "responsibilities": [
+          "Build reporting queries and hand over the dashboard"
+        ],
+        "seniority": "Independent specialist",
+        "headcount": 1,
+        "lean_headcount": 0,
+        "growth_headcount": 2,
+        "priority": 6,
+        "target_start": "2027-02-10",
+        "employment_type": "contract",
+        "duration": "12 weeks",
+        "alternatives": [
+          "Analytics Consultant",
+          "Implementation Analyst"
+        ],
+        "depends_on": [
+          "support-lead"
+        ],
+        "planned_cost": {
+          "amount": 100,
+          "currency": "USD",
+          "basis": "hourly"
+        },
+        "budget_units": {
+          "hourly": 350,
+          "fixed": 1
+        },
+        "criteria": [
+          {
+            "id": "sql",
+            "label": "SQL",
+            "level": "mandatory",
+            "category": "skill",
+            "terms": [
+              "SQL",
+              "PostgreSQL"
+            ],
+            "capability": "reporting"
+          },
+          {
+            "id": "automation",
+            "label": "Automated reporting",
+            "level": "preferred",
+            "category": "achievement",
+            "terms": [
+              "automated reporting"
+            ],
+            "context_terms": [
+              "built",
+              "delivered"
+            ],
+            "weight": 2
+          }
+        ]
+      }
+    ]
+  },
+  "mandate": "workforce",
+  "planning_start": "2027-01-01",
+  "hiring_deadline": "2027-02-15",
+  "launch_date": "2027-03-01",
+  "mandate_months": 12,
+  "budget_control": {
+    "period": "mandate",
+    "coverage": "total_workforce"
+  },
+  "shared_costs_complete": true,
+  "shared_costs": [
+    {
+      "component": "equipment",
+      "currency": "USD",
+      "basis": "fixed",
+      "timing": "setup",
+      "scope": "team",
+      "low": 1200,
+      "typical": 1500,
+      "high": 1700,
+      "benchmark": {
+        "kind": "planning_assumption",
+        "source": "Synthetic scenario inputs",
+        "limitations": "Invented for demonstration. These values are not labor-market rates."
+      }
+    }
+  ],
+  "max_new_headcount": 2,
+  "capabilities": [
+    {
+      "id": "support",
+      "description": "Own incident escalation and service quality",
+      "essential": true
+    },
+    {
+      "id": "reporting",
+      "description": "Automate onboarding reporting and handoff",
+      "essential": true,
+      "dependencies": [
+        "support"
+      ]
+    },
+    {
+      "id": "financial_control",
+      "description": "Keep payment approvals independent",
+      "essential": true,
+      "existing_owners": [
+        "Finance"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "role_id": "support-lead",
+      "origin": "client_required",
+      "minimum_hires": 1,
+      "necessity": "Provide accountable incident ownership after founder handover.",
+      "unfilled_effect": "The founder continues to own escalations and expansion risks remain.",
+      "capabilities": [
+        "support"
+      ],
+      "workload": {
+        "units_per_week": 30,
+        "minutes_per_unit": 42,
+        "overhead_hours_week": 7,
+        "productive_hours_per_person": 32,
+        "peak_hours_week": 36
+      },
+      "approver": "Business sponsor",
+      "consulted": [
+        "Finance"
+      ],
+      "informed": [
+        "Customer success"
+      ],
+      "procedure": {
+        "daily": [
+          "Review open incidents and assign owners using the escalation log."
+        ],
+        "quality_checks": [
+          "Confirm every open escalation has a contact, owner, status and next action."
+        ]
+      },
+      "performance_indicators": [
+        {
+          "name": "Escalations resolved by due time",
+          "definition": "On-time resolved escalations divided by resolved escalations with a recorded due time",
+          "data_source": "Service tracker",
+          "cadence": "Weekly",
+          "baseline": "Capture the first four weeks."
+        }
+      ],
+      "scaling_trigger": "Add staffing when escalation demand exceeds verified available hours after process fixes.",
+      "options": [
+        {
+          "id": "in-house",
+          "mode": "permanent",
+          "headcount": 1,
+          "ready_days": 20,
+          "capabilities": [
+            "support"
+          ],
+          "costs_complete": true,
+          "rationale": "Keep customer escalation accountable to the business.",
+          "costs": [
+            {
+              "component": "base_pay",
+              "currency": "USD",
+              "basis": "annual",
+              "timing": "recurring",
+              "scope": "per_person",
+              "low": 80000,
+              "typical": 86000,
+              "high": 90000,
+              "benchmark": {
+                "kind": "planning_assumption",
+                "source": "Synthetic scenario inputs",
+                "limitations": "Invented for demonstration. These values are not labor-market rates."
+              }
+            },
+            {
+              "component": "benefits",
+              "currency": "USD",
+              "basis": "monthly",
+              "timing": "recurring",
+              "scope": "per_person",
+              "low": 700,
+              "typical": 800,
+              "high": 950,
+              "benchmark": {
+                "kind": "planning_assumption",
+                "source": "Synthetic scenario inputs",
+                "limitations": "Invented for demonstration. These values are not labor-market rates."
+              }
+            },
+            {
+              "component": "training",
+              "currency": "USD",
+              "basis": "fixed",
+              "timing": "setup",
+              "scope": "per_person",
+              "low": 400,
+              "typical": 600,
+              "high": 750,
+              "benchmark": {
+                "kind": "planning_assumption",
+                "source": "Synthetic scenario inputs",
+                "limitations": "Invented for demonstration. These values are not labor-market rates."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role_id": "analyst",
+      "origin": "proposed",
+      "reports_to": "support-lead",
+      "allowed_modes": [
+        "contract",
+        "consultant"
+      ],
+      "capabilities": [
+        "reporting"
+      ],
+      "necessity": "Replace manual reporting with documented, maintainable queries.",
+      "workload": {
+        "units_per_week": 7,
+        "minutes_per_unit": 180,
+        "overhead_hours_week": 4,
+        "peak_hours_week": 26
+      },
+      "prerequisites": [
+        {
+          "kind": "technology",
+          "description": "Read-only reporting access",
+          "owner": "Support lead",
+          "status": "ready"
+        }
+      ],
+      "options": [
+        {
+          "id": "extended-search",
+          "mode": "contract",
+          "headcount": 1,
+          "ready_days": 23,
+          "weekly_capacity_hours": 28,
+          "capabilities": [
+            "reporting"
+          ],
+          "costs_complete": true,
+          "rationale": "Use a longer sourcing window to fit the lower rate band.",
+          "tradeoffs": [
+            "Actual specialist availability and terms need confirmation."
+          ],
+          "costs": [
+            {
+              "component": "contract_fees",
+              "currency": "USD",
+              "basis": "hourly",
+              "timing": "mandate",
+              "scope": "per_person",
+              "low": 70,
+              "typical": 80,
+              "high": 90,
+              "benchmark": {
+                "kind": "planning_assumption",
+                "source": "Synthetic scenario inputs",
+                "limitations": "Invented for demonstration. These values are not labor-market rates."
+              },
+              "units": {
+                "monthly": 29.1667,
+                "annual": 350,
+                "mandate": 350
+              }
+            }
+          ]
+        },
+        {
+          "id": "standard",
+          "mode": "contract",
+          "headcount": 1,
+          "ready_days": 15,
+          "weekly_capacity_hours": 28,
+          "capabilities": [
+            "reporting"
+          ],
+          "costs_complete": true,
+          "rationale": "Use the standard specialist onboarding window and available contractor pool.",
+          "tradeoffs": [
+            "Actual specialist availability and terms need confirmation."
+          ],
+          "costs": [
+            {
+              "component": "contract_fees",
+              "currency": "USD",
+              "basis": "hourly",
+              "timing": "mandate",
+              "scope": "per_person",
+              "low": 100,
+              "typical": 110,
+              "high": 120,
+              "benchmark": {
+                "kind": "planning_assumption",
+                "source": "Synthetic scenario inputs",
+                "limitations": "Invented for demonstration. These values are not labor-market rates."
+              },
+              "units": {
+                "monthly": 29.1667,
+                "annual": 350,
+                "mandate": 350
+              }
+            }
+          ]
+        },
+        {
+          "id": "accelerated",
+          "mode": "contract",
+          "headcount": 1,
+          "ready_days": 7,
+          "weekly_capacity_hours": 28,
+          "capabilities": [
+            "reporting"
+          ],
+          "costs_complete": true,
+          "rationale": "Use a reserved specialist start window at a higher project rate.",
+          "tradeoffs": [
+            "Actual specialist availability and terms need confirmation."
+          ],
+          "costs": [
+            {
+              "component": "contract_fees",
+              "currency": "USD",
+              "basis": "hourly",
+              "timing": "mandate",
+              "scope": "per_person",
+              "low": 135,
+              "typical": 145,
+              "high": 155,
+              "benchmark": {
+                "kind": "planning_assumption",
+                "source": "Synthetic scenario inputs",
+                "limitations": "Invented for demonstration. These values are not labor-market rates."
+              },
+              "units": {
+                "monthly": 29.1667,
+                "annual": 350,
+                "mandate": 350
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "management_notes": [
+    "Finance retains payment approvals; the support lead owns service escalation."
+  ],
+  "scaling_triggers": [
+    "Review coverage if weekly escalation demand stays above usable hours."
+  ]
+}

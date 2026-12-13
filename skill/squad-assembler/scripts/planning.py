@@ -56,7 +56,7 @@ DELIVERY_TEMPLATES = {
 }
 
 
-def _topological(roles):
+def topological_order(roles):
     ready = []
     visited = set()
     active = set()
@@ -84,7 +84,7 @@ def validate_brief(brief, for_matching=False):
     validate(brief, "brief")
     date_value(brief.get("deadline"))
     roles = index_unique(brief.get("roles", []), "id", "role ID")
-    _topological(roles)
+    topological_order(roles)
     approval = brief.get("selection_approval")
     if approval:
         date_value(approval["date"])
@@ -227,7 +227,7 @@ def _design_start(brief):
 
 def plan(brief):
     roles = validate_brief(brief)
-    order = _topological(roles)
+    order = topological_order(roles)
     threshold = brief.get("volume_threshold", 20)
     budget = brief.get("budget")
     scenarios = {}

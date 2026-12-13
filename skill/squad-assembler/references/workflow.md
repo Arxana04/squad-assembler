@@ -33,3 +33,22 @@ Define one explicit budget scope, for example first-year base cash compensation 
 The optimizer first maximizes role slots filled, then assigned role priority, covered capability targets, and preferred evidence points. It then minimizes comparable committed cost. One candidate can fill one slot. Gaps in mandatory evidence or duplicate identity block allocation until a human resolves them. An explicit employment conflict or supplied availability after the role's target start blocks that role. Missing availability and employment preference remain verification items. Where a budget is used, incomplete or incomparable compensation blocks that pair. Confirm candidate-stated constraints before making any offers. Unfilled roles, unverified start timing and omitted dependencies remain in the handoff. A run marked `search_limit` reports the best feasible allocation explored within its bound. Narrow workstreams or raise the bound if exactness matters.
 
 Evaluate role training needs and overlapping strengths using the pair comparisons and allocation capability report. Show uncovered approved capabilities and distinguish roles with no eligible records from roles with qualified records that weren't allocated. For interview execution, give panel members the same core questions and anchors, collect independent evidence ratings before debrief, and document unresolved gaps and human decisions.
+
+## Consulting workflow
+
+These commands use the expanded client-brief contract. Use the host to interpret natural language and complete only decision-relevant fields. The CLI validates facts and performs calculations locally.
+
+```sh
+mkdir -p runs
+python3 scripts/squad.py discover assets/demo-client.json -o runs/discovery.json
+python3 scripts/squad.py master-plan assets/demo-client.json --format html -o runs/workforce.html
+python3 scripts/squad.py master-plan assets/demo-client.json -o runs/master.json
+python3 scripts/squad.py approve assets/demo-client.json --configuration balanced \
+  --reviewer "Synthetic client" --date 2026-12-13 -o runs/approval.json
+python3 scripts/squad.py categorize assets/demo-client.json runs/pool.json \
+  --approval runs/approval.json --format zip -o runs/private-review.zip
+```
+
+For a revision, call `discover PATCH --previous DISCOVERY_OR_CLIENT -o UPDATED.json`. The updated envelope can be passed to `master-plan` and `approve`. The `brief` and `discovery.fields` patches update specified keys; arrays and compensation objects replace prior values when supplied. Keep the actual client choice and approved role criteria together. `match` and `optimize` can use the approved configuration with `--approval`. If a total workforce budget is fully scoped, the allocator reserves the selected configuration's modeled noncandidate costs first. If the budget cannot be normalized, qualification review can continue while budgeted allocation waits for comparable inputs.
+
+The planner uses feasible role options and explicit scope, volume, productive time, cost, dependencies and lead times. It compares at most the configured number of combinations. Use the reported search status and input quality when interpreting alternatives. `--format csv` returns a configuration comparison; the full canonical master plan is JSON. Use local HTML or Markdown to share a human-readable plan within the approved boundary.

@@ -1,0 +1,11 @@
+{
+  "basis": "Proposed planning categories. Refine into demonstrable work outcomes for the mandate.",
+  "groups": {
+    "customer_operations": ["triage", "service_recovery", "quality_assurance", "customer_onboarding"],
+    "commercial": ["demand_generation", "sales_qualification", "account_management", "partner_operations"],
+    "delivery": ["project_governance", "implementation", "work_scheduling", "operational_safety"],
+    "technology": ["engineering", "data_reporting", "platform_operations", "information_security"],
+    "finance_and_controls": ["financial_control", "budget_management", "procurement", "compliance_operations"],
+    "people_and_management": ["coaching", "workforce_planning", "knowledge_transfer", "decision_governance"]
+  }
+}

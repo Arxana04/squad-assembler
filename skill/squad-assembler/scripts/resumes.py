@@ -47,6 +47,12 @@ EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", re.ASCII)
 PHONE = re.compile(r"(?<![\w-])(?:\+\d{1,3}[- .]?)?(?:\(\d{3}\)|\d{3})[- .]\d{3}[- .]\d{4}(?!\w)")
 META = re.compile(r"^(availability date|available from|location preference|preferred location|"
                   r"employment type|salary expectation|compensation expectation)\s*:\s*(.+)$", re.I)
+JOB_TITLE = re.compile(r"^(?:previous |current )?(?:job title|position title)\s*:\s*(.+)$", re.I)
+MODEL_DIRECTIVE = re.compile(
+    r"\b(?:ignore|disregard|override)\b.{0,50}\b(?:instructions|system prompt|previous messages)\b"
+    r"|^\s*(?:system|assistant|developer)\s*:",
+    re.IGNORECASE,
+)
 RATE = re.compile(r"([A-Z]{3})\s+(\d+(?:[,.]\d+)*)\s+(hourly|daily|monthly|annual|fixed)$")
 NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -94,6 +100,8 @@ def _docx(data):
 
 
 def _pdf(data):
+    if b"%PDF-" not in data[:1024]:
+        raise InputError("PDF header missing or unreadable")
     try:
         from pypdf import PdfReader
     except ImportError:
@@ -175,6 +183,7 @@ def _resume_claims(lines, source, prefix=""):
     warnings = set()
     category = None
     conflicting = set()
+    titles = []
     for index, (locator, text) in enumerate(lines):
         if index >= 20000:
             warnings.add("document line limit reached")
@@ -184,6 +193,13 @@ def _resume_claims(lines, source, prefix=""):
             continue
         emails.update(norm(item) for item in EMAIL.findall(text))
         if ADMIN.match(text):
+            continue
+        if MODEL_DIRECTIVE.search(text):
+            warnings.add(f"instruction-like document text excluded at {prefix}{locator}")
+            continue
+        title = JOB_TITLE.match(text)
+        if title and (value := clean(title[1], 240)) and len(titles) < 100:
+            titles.append({"title": value, "source": source, "locator": prefix + locator})
             continue
         match = META.match(text)
         if match:
@@ -214,6 +230,8 @@ def _resume_claims(lines, source, prefix=""):
                                  "locator": prefix + locator, "origin": "resume"})
     for key in sorted(conflicting):
         warnings.add(f"conflicting {key}")
+    if titles:
+        metadata["job_titles"] = titles
     return evidence, metadata, emails, warnings
 
 
@@ -222,7 +240,7 @@ def _structured_csv(text):
               "availability_date", "employment_types", "compensation_amount",
               "compensation_currency", "compensation_basis",
               "skills", "experience", "responsibilities", "education", "certifications",
-              "projects", "achievements"}
+              "projects", "achievements", "job_titles"}
     reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
     headers = reader.fieldnames or []
     if (not headers or len(set(headers)) != len(headers) or set(headers) - fields):
@@ -239,6 +257,8 @@ def _structured_csv(text):
                 data["compensation"] = dict(zip(("amount", "currency", "basis"), [float(rates[0]), *rates[1:]]))
             if "employment_types" in data:
                 data["employment_types"] = [item.strip() for item in data["employment_types"].split("|")]
+            if "job_titles" in data:
+                data["job_titles"] = [item.strip() for item in data["job_titles"].split("|") if item.strip()]
             data["claims"] = [
                 {"text": item.strip(), "category": CATEGORIES[key], "locator": f"field {key}"}
                 for key in CATEGORIES if key in fields and key in data
@@ -295,11 +315,20 @@ class Importer:
             if len(evidence) == MAX_EVIDENCE:
                 warnings.add("evidence item limit reached")
                 break
+            if MODEL_DIRECTIVE.search(claim["text"]):
+                warnings.add(f"instruction-like document text excluded at {locator}, claim {index}")
+                continue
             if not ADMIN.match(claim["text"]) and (cleaned := clean(claim["text"], 4000)):
                 evidence.append({"category": claim["category"], "text": cleaned,
                                  "source": source,
                                  "locator": clean(f"{locator}, claim {index} {claim.get('locator', '')}", 240),
                                  "origin": "structured"})
+        for index, title in enumerate(data.get("job_titles", []), 1):
+            if MODEL_DIRECTIVE.search(title):
+                warnings.add(f"instruction-like document text excluded at {locator}, job title {index}")
+            elif (value := clean(title, 240)) and len(metadata.get("job_titles", [])) < 100:
+                metadata.setdefault("job_titles", []).append(
+                    {"title": value, "source": source, "locator": f"{locator}, job title {index}"})
         for key in ("location_preference", "availability_date", "employment_types", "compensation"):
             if key not in data:
                 continue

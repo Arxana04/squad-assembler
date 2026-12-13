@@ -110,6 +110,36 @@
         },
         "evidence_truncated": {
           "type": "boolean"
+        },
+        "job_titles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            },
+            "required": [
+              "title",
+              "source",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
         }
       },
       "required": [
@@ -213,5 +243,6 @@
       ],
       "additionalProperties": false
     }
-  }
+  },
+  "$id": "candidate-pool.schema.json"
 }
