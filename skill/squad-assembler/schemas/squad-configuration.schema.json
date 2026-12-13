@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "squad-configuration.schema.json",
+  "title": "squad-configuration",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "composition": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+          },
+          "option_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "permanent",
+              "contract",
+              "freelance",
+              "consultant",
+              "part_time",
+              "agency",
+              "existing",
+              "automation",
+              "defer",
+              "undecided"
+            ]
+          },
+          "headcount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "role_id",
+          "option_id",
+          "mode",
+          "headcount"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "new_headcount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "monthly": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "annual": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "mandate": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "setup": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "monthly",
+        "annual",
+        "mandate",
+        "setup"
+      ],
+      "additionalProperties": false
+    },
+    "direct_cost": {
+      "type": "object",
+      "properties": {
+        "monthly": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "annual": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "mandate": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "setup": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "typical": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "low",
+            "typical",
+            "high",
+            "complete"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "monthly",
+        "annual",
+        "mandate",
+        "setup"
+      ],
+      "additionalProperties": false
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "feasibility": {
+      "type": "string",
+      "enum": [
+        "feasible",
+        "conditional",
+        "infeasible"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "hard_failures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "workload": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "ready_days": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "management_complexity": {
+      "type": "object"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "advantages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "disadvantages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "id_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    }
+  },
+  "required": [
+    "id",
+    "composition",
+    "new_headcount",
+    "cost",
+    "direct_cost",
+    "currency",
+    "feasibility",
+    "capabilities",
+    "hard_failures",
+    "conditions",
+    "workload",
+    "ready_days",
+    "assumptions",
+    "advantages",
+    "disadvantages"
+  ],
+  "additionalProperties": true
+}

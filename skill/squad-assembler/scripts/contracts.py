@@ -38,20 +38,28 @@ def read_json(path):
         return decode_json(stream.read())
 
 
-def write_json(path, data):
+def atomic_output(path, write, binary=False):
     """Atomically publish an output with permissions restricted to the current user."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".squad-")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(data, stream, indent=2, ensure_ascii=False, allow_nan=False)
-            stream.write("\n")
+        options = {} if binary else {"encoding": "utf-8", "newline": ""}
+        with os.fdopen(fd, "wb" if binary else "w", **options) as stream:
+            write(stream)
         os.replace(temporary, path)
     finally:
         Path(temporary).unlink(missing_ok=True)
 
 
-@lru_cache(maxsize=16)
+def write_json(path, data):
+    def write(stream):
+        json.dump(data, stream, indent=2, ensure_ascii=False, allow_nan=False)
+        stream.write("\n")
+
+    atomic_output(path, write)
+
+
+@lru_cache(maxsize=32)
 def _schema(contract):
     return read_json(SCHEMAS / f"{contract}.schema.json")
 
@@ -71,9 +79,17 @@ def validate(value, contract):
         "null": lambda x: x is None,
     }
 
-    def check(item, rule, at):
+    def check(item, rule, at, document=schema):
         if "$ref" in rule:
-            check(item, schema["$defs"][rule["$ref"].split("/")[-1]], at)
+            target, _, fragment = rule["$ref"].partition("#")
+            if target:
+                if not re.fullmatch(r"[a-z-]+\.schema\.json", target):
+                    raise InputError(f"unsupported local schema reference: {target}")
+                document = _schema(target.removesuffix(".schema.json"))
+            resolved = document
+            for key in fragment.split("/")[1:]:
+                resolved = resolved[key.replace("~1", "/").replace("~0", "~")]
+            check(item, resolved, at, document)
             return
         if "type" in rule:
             expected = rule["type"]
@@ -89,11 +105,11 @@ def validate(value, contract):
                 raise InputError(f"{at}: missing {', '.join(sorted(missing))}")
             for key, child in item.items():
                 if key in properties:
-                    check(child, properties[key], f"{at}.{key}")
+                    check(child, properties[key], f"{at}.{key}", document)
                 elif rule.get("additionalProperties") is False:
                     raise InputError(f"{at}: unknown field {key}")
                 elif isinstance(rule.get("additionalProperties"), dict):
-                    check(child, rule["additionalProperties"], f"{at}.{key}")
+                    check(child, rule["additionalProperties"], f"{at}.{key}", document)
         elif isinstance(item, list):
             if not rule.get("minItems", 0) <= len(item) <= rule.get("maxItems", len(item)):
                 raise InputError(f"{at}: invalid list size")
@@ -103,7 +119,7 @@ def validate(value, contract):
                     raise InputError(f"{at}: duplicate array items")
             if "items" in rule:
                 for index, child in enumerate(item):
-                    check(child, rule["items"], f"{at}[{index}]")
+                    check(child, rule["items"], f"{at}[{index}]", document)
         elif isinstance(item, str):
             if not rule.get("minLength", 0) <= len(item) <= rule.get("maxLength", len(item)):
                 raise InputError(f"{at}: invalid string length")

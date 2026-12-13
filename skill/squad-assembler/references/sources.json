@@ -298,5 +298,116 @@
     "limitations": "Vendor marketing metrics and access assumptions are not imported.",
     "retrieval_date": "2026-12-13",
     "usage": "Publicly accessible source, summarized in original language. Publisher rights apply."
+  },
+  {
+    "id": "ORG-DESIGN",
+    "title": "Organisation design",
+    "organization": "CIPD",
+    "url": "https://www.cipd.org/en/knowledge/factsheets/organisational-development-design-factsheet",
+    "publication_date": "2025-02-28",
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "discovery",
+      "composition",
+      "workforce-management",
+      "team-optimization"
+    ],
+    "evidence_type": "Professional factsheet",
+    "limitations": "Organization design guidance, not role ratios or legal standards.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
+  },
+  {
+    "id": "JOB-DESIGN",
+    "title": "Job design",
+    "organization": "CIPD",
+    "url": "https://www.cipd.org/en/knowledge/factsheets/job-design-factsheet/",
+    "publication_date": null,
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "composition"
+    ],
+    "evidence_type": "Professional factsheet",
+    "limitations": "Contextual principles for work design and job quality.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
+  },
+  {
+    "id": "PERF",
+    "title": "Performance management",
+    "organization": "CIPD",
+    "url": "https://www.cipd.org/en/knowledge/factsheets/performance-factsheet",
+    "publication_date": null,
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "operations",
+      "workforce-management"
+    ],
+    "evidence_type": "Professional factsheet",
+    "limitations": "Qualitative guidance. KPI targets require a local baseline.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
+  },
+  {
+    "id": "BLS-ECEC",
+    "title": "Employer Costs for Employee Compensation",
+    "organization": "US Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ecec/home.htm",
+    "publication_date": null,
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "compensation"
+    ],
+    "evidence_type": "Government statistical series",
+    "limitations": "Aggregate US employer costs do not determine applicable jurisdiction-specific contributions or role rates.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
+  },
+  {
+    "id": "PLFS",
+    "title": "Periodic Labour Force Survey field instructions, volume I",
+    "organization": "Ministry of Statistics and Programme Implementation, India",
+    "url": "https://www.mospi.gov.in/sites/default/files/Instruction_manual_PLFS_Vol_I.pdf",
+    "publication_date": null,
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "compensation"
+    ],
+    "evidence_type": "Government survey methodology",
+    "limitations": "Earnings periods and populations differ from occupation-specific market quotes.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
+  },
+  {
+    "id": "LEAN-STD",
+    "title": "Standardized Work",
+    "organization": "Lean Enterprise Institute",
+    "url": "https://www.lean.org/lexicon-terms/standardized-work/",
+    "publication_date": null,
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "operations",
+      "team-optimization"
+    ],
+    "evidence_type": "Professional operations reference",
+    "limitations": "Production-based methods require context and are unrelated to individual employee quotas.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
+  },
+  {
+    "id": "TEAMSTEPPS",
+    "title": "TeamSTEPPS Tools",
+    "organization": "US Agency for Healthcare Research and Quality",
+    "url": "https://www.ahrq.gov/teamstepps-program/resources/modules/index.html",
+    "publication_date": null,
+    "retrieval_date": "2026-12-13",
+    "practices": [],
+    "topics": [
+      "operations",
+      "workforce-management"
+    ],
+    "evidence_type": "Government teamwork toolkit",
+    "limitations": "Healthcare context. Adapt communication patterns without borrowing clinical instructions.",
+    "usage": "Publicly accessible concepts paraphrased. Publisher rights apply."
   }
 ]

@@ -11,3 +11,7 @@ The distributable [source registry](../skill/squad-assembler/references/sources.
 | Synthetic examples | Practice examples, demo assets, tests and benchmarks | Reproducible illustrations, never evidence of actual company outcomes |
 
 Evidence used from public sources is paraphrased. External material, web code, proprietary talent pools, assessments, datasets and reports are not redistributed. Before recommending a market observation, verify the primary source, occupation definition, compensation components, geographic level, publication vintage and allowed use. Retain contradictory evidence and state which inputs would change the recommendation.
+
+## Incremental workforce research
+
+The extension uses CIPD organization design, job design and performance management for practical role design and operating governance. BLS ECEC and India's PLFS field instructions illustrate differences in employer-cost and earnings scope. Lean Enterprise Institute standardized work and AHRQ TeamSTEPPS inform proposed process mapping, capacity review and handoff practices. These sources support qualitative methods and data interpretation. They do not set the tool's compensation figures, staffing targets or legal conclusions. [Source registry](../skill/squad-assembler/references/sources.json)

@@ -11,8 +11,15 @@ SKILL = ROOT / "skill" / "squad-assembler"
 OUTPUT = ROOT / "dist" / "skill.zip"
 RESOURCES = {
     "agents": ("openai.yaml",),
-    "assets": ("demo-brief.json", "demo-candidates.json", "demo-funnel.json"),
-    "references": ("company-rules.md", "privacy.md", "sourcing-and-evidence.md", "sources.json", "workflow.md"),
+    "assets": ("demo-brief.json", "demo-candidates.json", "demo-funnel.json",
+               "demo-client.json", "master-report.html"),
+    "references": (
+        "company-rules.md", "privacy.md", "sourcing-and-evidence.md", "sources.json", "workflow.md",
+        "client-discovery-playbook.md", "squad-composition.md", "compensation-analysis.md",
+        "team-optimization.md", "operational-efficiency.md", "workforce-management.md",
+        "master-plan-generation.md", "resume-categorization.md",
+        "discovery-rules.json", "optimization-rules.json", "capability-taxonomy.json",
+    ),
     "references/practices": (
         "permanent-recruitment.md", "contract-staffing.md", "executive-search.md",
         "volume-hiring.md", "talent-pool-analysis.md", "rpo.md",
@@ -20,10 +27,14 @@ RESOURCES = {
     "schemas": (
         "allocation.schema.json", "brief.schema.json", "candidate-export.schema.json",
         "candidate-pool.schema.json", "funnel.schema.json",
+        "client-brief.schema.json", "squad-configuration.schema.json", "role-requirement.schema.json",
+        "compensation-estimate.schema.json", "master-plan.schema.json", "candidate-record.schema.json",
+        "resume-categorization.schema.json",
     ),
     "scripts": (
         "allocation.py", "contracts.py", "matching.py", "planning.py",
         "practices.py", "requirements-pdf.txt", "resumes.py", "squad.py",
+        "discovery.py", "compensation.py", "workforce.py", "master_plan.py", "categorization.py", "reporting.py",
     ),
 }
 

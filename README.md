@@ -30,6 +30,12 @@ The sample balanced allocation fills two roles with distinct candidates for USD 
 - [Operations, handling limits and verification](docs/operations.md)
 - [Original rules and research provenance](research/README.md)
 
+## Workforce consulting and approved resume groups
+
+The expanded skill tracks decision readiness, compares Efficiency First, Budget First and Balanced staffing, and produces organizational, operational and recruiting plans without candidate data. Use `master-plan` with JSON, Markdown, HTML or CSV output. After the client chooses a configuration, `approve` creates a receipt tied to that exact brief and option. `categorize` uses the receipt and a local candidate pool to produce role evidence sheets, one cross-role index and sourcing gaps.
+
+See the [extended CLI walkthrough](skill/squad-assembler/references/workflow.md#consulting-workflow) and [synthetic consulting brief](skill/squad-assembler/assets/demo-client.json).
+
 ## Test and build
 
 ```sh

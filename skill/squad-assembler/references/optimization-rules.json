@@ -1,0 +1,16 @@
+{
+  "strategies": {
+    "efficiency_first": "Prefer more essential work coverage, faster dependency-aware readiness and demonstrated capacity at peak demand.",
+    "budget_first": "Prefer the lowest complete comparable high cost after essential coverage and feasibility.",
+    "balanced": "Minimize the worst ordinal rank across cost and operational readiness for equally feasible options."
+  },
+  "employment_modes": {
+    "permanent": "permanent",
+    "part_time": "permanent",
+    "contract": "contract",
+    "freelance": "contract",
+    "consultant": "contract"
+  },
+  "default_max_evaluations": 3000,
+  "direct_components": ["base_pay", "variable_pay", "contract_fees", "outsourcing"]
+}

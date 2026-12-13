@@ -19,3 +19,11 @@ For candidate work, confirm processing authority and run the import. Review diag
 ## Verify a release
 
 Run the unit and integration suite, the synthetic benchmark and `python3 build.py`. Confirm that an independently extracted archive can run the demo. The build uses a fixed allowlist so private case data and test artifacts cannot enter the ZIP through directory enumeration. Audit changes to the allowlist and review synthetic assets before distribution.
+
+## Extended consulting case
+
+The [incremental checklist](development-checklist.md) tracks the extension. Use [the synthetic client](../skill/squad-assembler/assets/demo-client.json) to demonstrate `discover`, `master-plan`, `approve` and `categorize`. The [CLI workflow](../skill/squad-assembler/references/workflow.md) explains the local commands and report formats. The six practice playbooks and older requisition commands retain their entry points.
+
+Draft and revise the structured brief with the host. Keep compensation sources and assumptions current, and request a fresh approval after any authoritative brief change. Approval receipts verify the relationship to the exact plan and names supplied by the case operator. They do not verify a reviewer's identity. Store receipts and reports in the client case directory. The candidate ZIP contains one pseudonymous index, role qualification sheets and diagnostic references. It remains personal data wherever source passages or filenames can identify a person. Avoid committing any real case files and verify the recipient and retention scope before sharing.
+
+The workforce optimizer compares finite documented staffing options. It does not create evidence, search compensation sources by itself or automatically extract free-text briefs. The host performs semantic extraction and source research when allowed, then invokes the local CLI for reproducible calculations. Full report data is available in JSON. For a short case, present only the sections relevant to the decision. An explicitly limited search yields the best options it evaluated rather than a claim of global optimality.

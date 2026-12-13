@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "business_context": {"paths": ["industry"], "reference": "squad-composition.md"},
+    "business_objective": {"paths": ["objective", "outcomes"], "reference": "squad-composition.md"},
+    "business_stage": {"paths": ["company_stage"], "reference": "workforce-management.md"},
+    "existing_workforce": {"paths": ["existing_workforce"], "reference": "squad-composition.md"},
+    "role_requirements": {"paths": ["roles"], "reference": "squad-composition.md"},
+    "budget": {"paths": ["budget"], "reference": "compensation-analysis.md"},
+    "timeline": {"paths": ["deadline"], "reference": "team-optimization.md"},
+    "employment_model": {"paths": ["employment_preference"], "reference": "practices/contract-staffing.md"},
+    "geography": {"paths": ["location", "work_arrangement"], "reference": "practices/talent-pool-analysis.md"},
+    "constraints": {"paths": ["constraints"], "reference": "operational-efficiency.md"}
+  },
+  "mandates": {
+    "workforce": ["business_objective", "existing_workforce"],
+    "requisition": ["business_objective", "role_requirements"],
+    "market": ["business_objective", "geography"],
+    "operations": ["business_objective", "existing_workforce"]
+  },
+  "groups": [
+    {"id": "objective", "fields": ["business_objective", "role_requirements"], "prompt": "What outcome must this team deliver, and which responsibilities or positions are already fixed?", "decision": "Define the scope of work and genuine staffing requirements."},
+    {"id": "current_coverage", "fields": ["existing_workforce", "business_stage"], "prompt": "Who already owns this work, and where is current capacity or expertise falling short?", "decision": "Avoid duplicate hiring and size the remaining coverage."},
+    {"id": "funding_window", "fields": ["budget", "timeline"], "prompt": "What funded cost ceiling and hiring window should the plan fit, and which of those constraints are hard?", "decision": "Compare options against a common budget scope and staffing window."},
+    {"id": "location_and_model", "fields": ["geography", "employment_model"], "prompt": "Which work locations, hours or engagement arrangements must the plan support?", "decision": "Assess the available workforce and viable engagement models."},
+    {"id": "constraints", "fields": ["constraints", "business_context"], "prompt": "Which operating conditions, qualifications or approval boundaries materially constrain the plan?", "decision": "Respect non-negotiable work requirements."}
+  ]
+}

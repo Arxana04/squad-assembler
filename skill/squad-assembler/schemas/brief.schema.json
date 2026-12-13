@@ -212,7 +212,7 @@
         "headcount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 500
+          "maximum": 1000
         },
         "lean_headcount": {
           "type": "integer",
@@ -552,5 +552,6 @@
       ],
       "additionalProperties": false
     }
-  }
+  },
+  "$id": "brief.schema.json"
 }
